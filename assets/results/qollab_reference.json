@@ -1,0 +1,129 @@
+{
+  "hidden_system": {
+    "location": "ZZ_23",
+    "delta": -0.35
+  },
+  "diagnosis": {
+    "location": "ZZ_23",
+    "confidence": 0.9999672549791399,
+    "delta": -0.35009927648753464,
+    "credible_interval_90": [
+      -0.35,
+      -0.35
+    ],
+    "experiments": 7,
+    "shots": 896,
+    "target_reached": true,
+    "trace": [
+      {
+        "step": 1,
+        "mode": "LOCALIZE",
+        "state": "++++",
+        "time": 0.8,
+        "observable": "X_3",
+        "location": "ZZ_23",
+        "confidence": 0.9999398133102569,
+        "delta": -0.32691521718482663
+      },
+      {
+        "step": 2,
+        "mode": "CALIBRATE",
+        "state": "++++",
+        "time": 1.5,
+        "observable": "X_3",
+        "location": "ZZ_23",
+        "confidence": 0.9999695987017865,
+        "delta": -0.33370174805859776
+      },
+      {
+        "step": 3,
+        "mode": "CALIBRATE",
+        "state": "++++",
+        "time": 1.5,
+        "observable": "X_3",
+        "location": "ZZ_23",
+        "confidence": 0.999971081345158,
+        "delta": -0.3553924831909073
+      },
+      {
+        "step": 4,
+        "mode": "CALIBRATE",
+        "state": "++++",
+        "time": 1.5,
+        "observable": "X_3",
+        "location": "ZZ_23",
+        "confidence": 0.9999803509614478,
+        "delta": -0.3775146728254982
+      },
+      {
+        "step": 5,
+        "mode": "CALIBRATE",
+        "state": "++++",
+        "time": 1.5,
+        "observable": "X_3",
+        "location": "ZZ_23",
+        "confidence": 0.9999681815825281,
+        "delta": -0.35533848535719437
+      },
+      {
+        "step": 6,
+        "mode": "CALIBRATE",
+        "state": "++++",
+        "time": 1.5,
+        "observable": "X_3",
+        "location": "ZZ_23",
+        "confidence": 0.9999671269440097,
+        "delta": -0.35290320506955325
+      },
+      {
+        "step": 7,
+        "mode": "CALIBRATE",
+        "state": "++++",
+        "time": 1.5,
+        "observable": "X_3",
+        "location": "ZZ_23",
+        "confidence": 0.9999672549791399,
+        "delta": -0.35009927648753464
+      }
+    ]
+  },
+  "benchmark": {
+    "type": "off_grid",
+    "truth_deltas": [
+      -0.275,
+      0.275
+    ],
+    "grid_spacing": 0.05,
+    "scenarios": 6,
+    "seeds": 2,
+    "summary": {
+      "active": {
+        "success_rate": 1.0,
+        "mean_experiments": 7.75,
+        "mean_error": 0.019369146627873132,
+        "coverage_rate": 0.5833333333333334,
+        "std_experiments": 2.890357532670771,
+        "std_error": 0.01805239620024465,
+        "n": 12
+      },
+      "random": {
+        "success_rate": 0.0,
+        "mean_experiments": 15.0,
+        "mean_error": 0.05193775456842294,
+        "coverage_rate": 0.9166666666666666,
+        "std_experiments": 0.0,
+        "std_error": 0.028948409414907027,
+        "n": 12
+      },
+      "fixed": {
+        "success_rate": 0.16666666666666666,
+        "mean_experiments": 14.916666666666666,
+        "mean_error": 0.11069655483087709,
+        "coverage_rate": 0.8333333333333334,
+        "std_experiments": 0.2763853991962833,
+        "std_error": 0.10009653049769728,
+        "n": 12
+      }
+    }
+  }
+}

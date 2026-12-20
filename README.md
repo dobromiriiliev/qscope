@@ -135,9 +135,16 @@ A case is counted as successful only when the stopping target is reached, the co
 |delta_hat - delta_true| <= 0.075.
 ```
 
-The current validated Qollab run produced a 100% target-reached rate for Q-Scope, compared with 17% for Fixed and 0% for Random. Mean absolute drift error was `0.019` for Q-Scope, `0.052` for Random, and `0.111` for Fixed. These numbers are included as a record of that seeded run; regenerate the benchmark before making new claims after changing the model or policy.
+The adaptive success counts differ by one between the two saved runs. Both used six off-grid scenarios and two seeds per scenario. Each entry gives successful diagnoses out of 12 and mean absolute drift error (MAE).
 
-More detail is in [`docs/VALIDATION.md`](docs/VALIDATION.md).
+| Run | Q-Scope | Fixed | Random |
+| --- | --- | --- | --- |
+| [Reference rerun](assets/results/qollab_reference.json) | 12/12, 0.01937 | 2/12, 0.11070 | 0/12, 0.05194 |
+| [Archived figures and data](assets/results/qscope_results.json) | 11/12, 0.02530 | 2/12, 0.11070 | 0/12, 0.05194 |
+
+The [Qollab project page](docs/QOLLAB_PROJECT_PAGE.md) reports the first set of rounded values. The dashboard and benchmark chart below show the second. The cause of the difference is unknown.
+
+To reproduce the reference run, follow the [environment setup](docs/VALIDATION.md#reproduce-the-reference-run), then run `python scripts/check_qollab.py`. This checks all three policies without overwriting existing results.
 
 ## Qollab
 
@@ -181,7 +188,9 @@ The project includes short Manim animations for the main ideas behind Q-Scope an
 
 The animations are explanatory. Numerical values shown in the schematic posterior animations are illustrative.
 
-### Actual run outputs
+### Archived run outputs
+
+The figures below show the archived run, where the adaptive policy succeeded in 11 of 12 trials (92% rounded). See [off-grid validation](#off-grid-validation) for the reference rerun.
 
 #### Diagnosis dashboard
 

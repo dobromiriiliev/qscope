@@ -35,8 +35,12 @@ qscope benchmark --config configs/mvp.json --trials 2
 
 ## Qollab single-file path
 
+See [validation](VALIDATION.md#reproduce-the-reference-run) for the reference environment. To compare all three policies without overwriting local figures or JSON, run `python scripts/check_qollab.py`.
+
+To write the demo outputs in the current directory, run
+
 ```bash
-python -c "import main; main.main()"
+python scripts/run_qollab.py
 ```
 
 Expected generated files:
