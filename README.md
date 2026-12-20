@@ -1,16 +1,21 @@
 # Q-Scope
 
-Q-Scope is an adaptive Hamiltonian-drift diagnostic built with Qiskit. It starts from a calibrated four-qubit transverse-field Ising model, assumes that one nearest-neighbor `ZZ` coupling may have drifted, and chooses each new measurement from the posterior produced by the measurements collected so far.
+One of three couplings in a simulated four-qubit chain has changed. **Which one, and by how much?** Q-Scope uses Qiskit to predict the outcome of each possible experiment, then picks the measurement that should tell us the most.
 
-The core idea is simple:
+[**Replay the run**](https://dobromiriiliev.github.io/#project-qscope) · [Run locally](#quick-start) · [Algorithm](docs/ALGORITHM.md) · [Benchmark data](#off-grid-validation)
 
-```text
-predict -> choose -> measure -> update -> repeat
-```
+[![Four qubits with a weakened link between qubits 2 and 3. After seven rounds, the drift estimate reaches −0.3497 against a hidden value of −0.35.](docs/visuals/diagnosis.svg)](assets/results/qscope_results.json)
 
-Q-Scope first **localizes** the drifting coupling and then **calibrates** its magnitude. The final benchmark compares this adaptive strategy with random and fixed probing under the same experiment bank, shot count, stopping rule, and round budget.
+In this [saved run](assets/results/qscope_results.json), the first two measurements narrowed the fault to qubits 2 and 3. Five more refined the drift estimate to **−0.3497**. The hidden coupling had dropped from 1.00 to 0.65.
 
-This effort is supported by Qollab & IonQ.
+## How the next measurement is chosen
+
+1. **Predict** the outcomes of 98 experiments for each of 60 possible faults. Each experiment specifies an initial state, an evolution time and an observable.
+2. **Locate** the fault. Take 128 shots, update the probabilities with Bayes’ rule and repeat until one link has at least 90% probability.
+3. **Calibrate** that link. The next measurement targets the size of the drift. Stop at 98% location probability and a 90% credible interval at most 0.05 wide, or after 15 rounds.
+
+<details>
+<summary>Model and inference equations</summary>
 
 ## Model
 
@@ -61,149 +66,63 @@ The default run stops when the location posterior reaches 98% and the 90% credib
 
 See [`docs/ALGORITHM.md`](docs/ALGORITHM.md) for the full derivation.
 
-## Repository layout
-
-```text
-main.py                 single-file Qollab entry point
-src/qscope/              reusable package implementation
-configs/                 MVP and smoke configurations
-scripts/                 local run and validation helpers
-tests/                   unit and integration tests
-docs/                    algorithm, validation, and Qollab documentation
-visuals/                 source for the project thumbnail
-assets/                  reference outputs from the validated demo
-```
+</details>
 
 ## Quick start
 
-Use Python 3.11-3.13.
+Use Python 3.11 through 3.13. The simulator runs locally without cloud credentials.
 
 ```bash
+git clone https://github.com/dobromiriiliev/qscope.git
+cd qscope
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install --upgrade pip
-pip install -e '.[dev]'
-```
-
-Run the tests:
-
-```bash
-pytest -q
-```
-
-Inspect the full configuration:
-
-```bash
+python -m pip install -e '.[dev]'
 qscope inspect --config configs/mvp.json
-```
-
-Run the package demo:
-
-```bash
 qscope demo --config configs/mvp.json
 ```
 
-Run the package benchmark:
-
-```bash
-qscope benchmark --config configs/mvp.json --trials 2
-```
-
-Run the Qollab single-file version locally:
-
-```bash
-python -c "import main; main.main()"
-```
-
-That writes:
-
-```text
-qscope_dashboard.png
-qscope_protocol.png
-qscope_measurement.png
-qscope_offgrid_benchmark.png
-qscope_results.json
-```
+The demo prints the inferred link, drift estimate and measurement history. Run `qscope benchmark --config configs/mvp.json --trials 2` to compare policies or `python -m pytest` to run the tests.
 
 ## Off-grid validation
 
-The inference grid is spaced by `0.05`, but the benchmark hides `delta = -0.275` and `+0.275`, exactly halfway between adjacent grid values. The six physical cases are the three possible drift locations crossed with the two off-grid drift values. Two paired seeds are used by the single-file Qollab benchmark, giving 12 cases per policy.
+The inference grid has steps of 0.05. We tested drifts of ±0.275, halfway between grid points, on each of the three links with two seeds per case. All policies used the same experiment bank, shot count, stopping rule and round budget.
 
-A case is counted as successful only when the stopping target is reached, the correct coupling is identified, and
-
-```text
-|delta_hat - delta_true| <= 0.075.
-```
-
-The adaptive success counts differ by one between the two saved runs. Both used six off-grid scenarios and two seeds per scenario. Each entry gives successful diagnoses out of 12 and mean absolute drift error (MAE).
+A success requires meeting the stopping target, finding the right link and estimating the drift within 0.075. Each cell reports **successes out of 12** and **mean absolute drift error**.
 
 | Run | Q-Scope | Fixed | Random |
 | --- | --- | --- | --- |
 | [Reference rerun](assets/results/qollab_reference.json) | 12/12, 0.01937 | 2/12, 0.11070 | 0/12, 0.05194 |
 | [Archived figures and data](assets/results/qscope_results.json) | 11/12, 0.02530 | 2/12, 0.11070 | 0/12, 0.05194 |
 
-The [Qollab project page](docs/QOLLAB_PROJECT_PAGE.md) reports the first set of rounded values. The dashboard and benchmark chart below show the second. The cause of the difference is unknown.
+The [Qollab submission](docs/QOLLAB_PROJECT_PAGE.md) uses the reference rerun. The [dashboard](assets/results/qscope_dashboard.png) shows the archived run. The reason for the one-case difference remains unresolved. To check the reference numbers, follow the [validation instructions](docs/VALIDATION.md#reproduce-the-reference-run) and run `python scripts/check_qollab.py`.
 
-To reproduce the reference run, follow the [environment setup](docs/VALIDATION.md#reproduce-the-reference-run), then run `python scripts/check_qollab.py`. This checks all three policies without overwriting existing results.
+<details>
+<summary>Diagnostic plots and explanatory animations</summary>
 
-## Qollab
+[Measurement](assets/results/qscope_measurement.png) · [Protocol](assets/results/qscope_protocol.png) · [Off-grid comparison](assets/results/qscope_offgrid_benchmark.png)
 
-The submitted Qollab path is intentionally self-contained. `main.py` contains the complete four-qubit demo, adaptive inference loop, plotting code, and off-grid benchmark. It requires only:
+![Archived diagnostic dashboard with the hidden parameter, inferred location and measurement history.](assets/results/qscope_dashboard.png)
 
-```text
-qiskit
-numpy
-scipy
-matplotlib
-```
-
-No cloud credentials or remote hardware account are needed.
-
-The text used for the Qollab project page is in [`docs/QOLLAB_PROJECT_PAGE.md`](docs/QOLLAB_PROJECT_PAGE.md).
-
-## Research context
-
-Q-Scope is motivated by repeated Hamiltonian-characterization problems where a nominal Hamiltonian is already useful but one or more parameters drift over time. The closest conceptual reference for the project is the Hafezi Group's Meta Hamiltonian Learning setting. Q-Scope is not a reproduction of that method; it uses a transparent discrete Bayesian hypothesis model and hierarchical active experiment selection.
-
-See [`docs/RESEARCH_NOTES.md`](docs/RESEARCH_NOTES.md).
-
-## Scope
-
-The current prototype deliberately focuses on one drifting nearest-neighbor `ZZ` coupling in a four-qubit model. It does not claim arbitrary Hamiltonian reconstruction, large-system scalability, quantum advantage, simultaneous multi-fault recovery, or real-hardware validation.
-
-## License
-
-MIT. See [`LICENSE`](LICENSE).
-
-## Visualizations
-
-The project includes short Manim animations for the main ideas behind Q-Scope and figures generated directly by the diagnostic pipeline.
-
-### How the method works
+These Manim clips illustrate the method. The posterior examples use schematic values.
 
 - [Hamiltonian drift](assets/animations/HamiltonianDrift.mp4)
 - [Bayesian posterior update](assets/animations/BayesianPosterior.mp4)
 - [Expected information gain](assets/animations/ExpectedInformationGain.mp4)
 - [LOCALIZE to CALIBRATE](assets/animations/LocalizeCalibrate.mp4)
 
-The animations are explanatory. Numerical values shown in the schematic posterior animations are illustrative.
+[Guide to the figures](docs/VISUALIZATIONS.md)
 
-### Archived run outputs
+</details>
 
-The figures below show the archived run, where the adaptive policy succeeded in 11 of 12 trials (92% rounded). See [off-grid validation](#off-grid-validation) for the reference rerun.
+## Qollab
 
-#### Diagnosis dashboard
+The [standalone entry point](main.py) uses Qiskit, NumPy, SciPy and Matplotlib. Run `python -c "import main; main.main()"` to write `qscope_results.json` and the dashboard, protocol, measurement and benchmark PNGs in the current directory. The [notebook](notebooks/qollab_demo.ipynb) and [package](src/qscope) offer two other ways to explore the model.
 
-![Q-Scope diagnosis dashboard](assets/results/qscope_dashboard.png)
+## Scope and team
 
-#### Adaptive measurement protocol
+We tested one drifting nearest-neighbor coupling in a simulated four-qubit Ising chain. Multiple faults, larger systems and physical hardware remain untested. The [research notes](docs/RESEARCH_NOTES.md) explain the connection to the Hafezi Group’s work on Meta Hamiltonian Learning.
 
-![Q-Scope adaptive protocol](assets/results/qscope_protocol.png)
+I built the Qiskit simulation, Bayesian updates and experiment selection. Christian developed the physics model. Alex built the benchmarks and plots. Qollab & IonQ supported our work.
 
-#### Off-grid benchmark
-
-![Q-Scope off-grid benchmark](assets/results/qscope_offgrid_benchmark.png)
-
-The underlying numerical results are available in [`assets/results/qscope_results.json`](assets/results/qscope_results.json).
-
-More detail is available in [`docs/VISUALIZATIONS.md`](docs/VISUALIZATIONS.md).
+[Team](TEAM.md) · [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE) · [Dobromir Iliev](https://github.com/dobromiriiliev)

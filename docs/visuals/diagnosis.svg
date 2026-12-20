@@ -1,0 +1,57 @@
+<svg width="960" height="316" viewBox="0 0 960 316" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title description" font-family="Arial, Helvetica, sans-serif">
+<title id="title">Locating drift in a four-qubit chain</title>
+<desc id="description">The last link is weaker. After seven rounds the estimate is −0.3497, close to the hidden drift of −0.35.</desc>
+<defs>
+  <linearGradient id="ocean" x1="0" x2="1" y1="0" y2="0.2"><stop stop-color="#09192e"/><stop offset=".48" stop-color="#102c4b"/><stop offset="1" stop-color="#091c34"/></linearGradient>
+  <pattern id="grid" width="24" height="24" x="0" y="2" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#a5dcff" stroke-width="1" opacity=".12"/></pattern>
+</defs>
+<rect width="960" height="316" rx="9" fill="url(#ocean)"/>
+<rect width="960" height="316" rx="9" fill="url(#grid)"/>
+<path d="M402,27 402,289" stroke="#698aad" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity="0.55" fill="none"/>
+<text x="201" y="43" text-anchor="middle" font-size="24" font-weight="600" fill="#f3f8ff">Which link changed?</text>
+<text x="683" y="43" text-anchor="middle" font-size="24" font-weight="600" fill="#f3f8ff">Estimated drift by round</text>
+<path d="M60,145 154,145" stroke="#698aad" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="1" fill="none"/>
+<path d="M60,151 154,151" stroke="#698aad" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="1" fill="none"/>
+<text x="107" y="102" text-anchor="middle" font-size="20" font-weight="600" fill="#b6cde7">1.00</text>
+<circle cx="60" cy="148" r="26" fill="#0a1c33" stroke="#58dcfa" stroke-width="2.7"/>
+<text x="60" y="156" text-anchor="middle" font-size="23" font-weight="600" fill="#f3f8ff">q0</text>
+<path d="M154,145 248,145" stroke="#698aad" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="1" fill="none"/>
+<path d="M154,151 248,151" stroke="#698aad" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="1" fill="none"/>
+<text x="201" y="102" text-anchor="middle" font-size="20" font-weight="600" fill="#b6cde7">1.00</text>
+<circle cx="154" cy="148" r="26" fill="#0a1c33" stroke="#58dcfa" stroke-width="2.7"/>
+<text x="154" y="156" text-anchor="middle" font-size="23" font-weight="600" fill="#f3f8ff">q1</text>
+<path d="M248,145 342,145" stroke="#ffd184" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="1" fill="none"/>
+<path d="M248,151 342,151" stroke="#ffd184" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="1" fill="none"/>
+<text x="295" y="102" text-anchor="middle" font-size="20" font-weight="600" fill="#ffd184">0.65</text>
+<circle cx="248" cy="148" r="26" fill="#0a1c33" stroke="#ffd184" stroke-width="2.7"/>
+<text x="248" y="156" text-anchor="middle" font-size="23" font-weight="600" fill="#f3f8ff">q2</text>
+<circle cx="342" cy="148" r="26" fill="#0a1c33" stroke="#ffd184" stroke-width="2.7"/>
+<text x="342" y="156" text-anchor="middle" font-size="23" font-weight="600" fill="#f3f8ff">q3</text>
+<path d="M248 187v8h94v-8" stroke="#ffd184" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="1" fill="none"/>
+<text x="295" y="222" text-anchor="middle" font-size="22" font-weight="600" fill="#ffd184">ZZ 2–3</text>
+<text x="201" y="288" text-anchor="middle" font-size="20" font-weight="400" fill="#b6cde7">7 rounds  ·  896 shots</text>
+<path d="M490,80 925,80" stroke="#698aad" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity="0.65" fill="none"/>
+<text x="476" y="86" text-anchor="end" font-size="18" font-weight="400" fill="#b6cde7">0</text>
+<path d="M490,151.0 925,151.0" stroke="#698aad" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity="0.65" fill="none"/>
+<text x="476" y="157.0" text-anchor="end" font-size="18" font-weight="400" fill="#b6cde7">−0.2</text>
+<path d="M490,222.0 925,222.0" stroke="#698aad" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity="0.65" fill="none"/>
+<text x="476" y="228.0" text-anchor="end" font-size="18" font-weight="400" fill="#b6cde7">−0.4</text>
+<path d="M490,204.25 925,204.25" stroke="#ffd184" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="1" fill="none" stroke-dasharray="6 6"/>
+<path d="M503.0,80.0 570.5,186.75 638.0,206.3 705.5,217.1 773.0,206.8 840.5,205.67 908.0,204.14" stroke="#58dcfa" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" opacity="1" fill="none"/>
+<circle cx="503.0" cy="80.0" r="6.5" fill="#58dcfa" stroke="#0a1c33" stroke-width="2"/>
+<text x="503.0" y="253" text-anchor="middle" font-size="18" font-weight="400" fill="#b6cde7">1</text>
+<circle cx="570.5" cy="186.75" r="6.5" fill="#58dcfa" stroke="#0a1c33" stroke-width="2"/>
+<text x="570.5" y="253" text-anchor="middle" font-size="18" font-weight="400" fill="#b6cde7">2</text>
+<circle cx="638.0" cy="206.3" r="6.5" fill="#58dcfa" stroke="#0a1c33" stroke-width="2"/>
+<text x="638.0" y="253" text-anchor="middle" font-size="18" font-weight="400" fill="#b6cde7">3</text>
+<circle cx="705.5" cy="217.1" r="6.5" fill="#58dcfa" stroke="#0a1c33" stroke-width="2"/>
+<text x="705.5" y="253" text-anchor="middle" font-size="18" font-weight="400" fill="#b6cde7">4</text>
+<circle cx="773.0" cy="206.8" r="6.5" fill="#58dcfa" stroke="#0a1c33" stroke-width="2"/>
+<text x="773.0" y="253" text-anchor="middle" font-size="18" font-weight="400" fill="#b6cde7">5</text>
+<circle cx="840.5" cy="205.67" r="6.5" fill="#58dcfa" stroke="#0a1c33" stroke-width="2"/>
+<text x="840.5" y="253" text-anchor="middle" font-size="18" font-weight="400" fill="#b6cde7">6</text>
+<circle cx="908.0" cy="204.14" r="6.5" fill="#58dcfa" stroke="#0a1c33" stroke-width="2"/>
+<text x="908.0" y="253" text-anchor="middle" font-size="18" font-weight="400" fill="#b6cde7">7</text>
+<text x="913" y="174" text-anchor="end" font-size="21" font-weight="600" fill="#58dcfa">−0.3497</text>
+<text x="673" y="288" text-anchor="middle" font-size="20" font-weight="400" fill="#ffd184">Hidden drift  −0.35</text>
+</svg>
