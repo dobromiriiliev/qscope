@@ -126,3 +126,23 @@ We tested one drifting nearest-neighbor coupling in a simulated four-qubit Ising
 I built the Qiskit simulation, Bayesian updates and experiment selection. Christian developed the physics model. Alex built the benchmarks and plots. Qollab & IonQ supported our work.
 
 [Team](TEAM.md) · [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE) · [Dobromir Iliev](https://github.com/dobromiriiliev)
+
+<!-- dobi-readme:v2 7f055206ca4c38a1347c21c7e26fe0b9b9a795b0 7b9edb4e38b889efa62e97c9c700adc7145005d0ae9943e13a02fa2687ead288 -->
+
+## Feature walkthrough
+
+I hid a change of −0.35 in the coupling between qubits 2 and 3. How close could Q-Scope get in seven experiments?
+
+[Saved run](assets/results/qscope_results.json) · [Experiment runner](src/qscope/cli.py) · [Portfolio](https://dobromiriiliev.github.io/)
+
+[![The estimate starts near zero, passes the simulated value of −0.35 in round three, then settles at −0.3497 by round seven.](docs/visuals/feature-guide.svg)](assets/results/qscope_results.json)
+
+The dashed line marks the value I put into the simulation. The gold point is the last estimate, about 0.0003 away.
+
+### How it works
+
+**Find the link** · The first two rounds narrow down which coupling changed. The second estimate lands near −0.301.
+
+**Measure the change** · Calibration starts in round three. The estimate goes as far as −0.386 in round four before settling near the simulated value.
+
+<!-- /dobi-readme -->

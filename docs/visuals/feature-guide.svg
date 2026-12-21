@@ -1,0 +1,39 @@
+<svg width="960" height="316" viewBox="0 0 960 316" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title description" font-family="Arial, Helvetica, sans-serif">
+<title id="title">Estimated change in coupling by round</title>
+<desc id="description">The estimate starts near zero, passes the simulated value of −0.35 in round three, then settles at −0.3497 by round seven.</desc>
+<defs>
+  <linearGradient id="ocean" x1="0" x2="1" y1="0" y2="0.2"><stop stop-color="#09192e"/><stop offset=".48" stop-color="#102c4b"/><stop offset="1" stop-color="#091c34"/></linearGradient>
+  <pattern id="grid" width="24" height="24" x="0" y="2" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#a5dcff" stroke-width="1" opacity=".12"/></pattern>
+</defs>
+<rect width="960" height="316" rx="9" fill="url(#ocean)"/>
+<rect width="960" height="316" rx="9" fill="url(#grid)"/>
+<text x="480.00" y="43.00" text-anchor="middle" font-size="25" font-weight="600" fill="#f3f8ff">Estimated change in coupling by round</text>
+<path d="M132 245.00H921" stroke="#698aad" opacity=".58"/>
+<text x="116.00" y="251.00" text-anchor="end" font-size="18" font-weight="400" fill="#b6cde7">−0.4</text>
+<path d="M132 213.00H921" stroke="#698aad" opacity=".58"/>
+<text x="116.00" y="219.00" text-anchor="end" font-size="18" font-weight="400" fill="#b6cde7">−0.3</text>
+<path d="M132 181.00H921" stroke="#698aad" opacity=".58"/>
+<text x="116.00" y="187.00" text-anchor="end" font-size="18" font-weight="400" fill="#b6cde7">−0.2</text>
+<path d="M132 149.00H921" stroke="#698aad" opacity=".58"/>
+<text x="116.00" y="155.00" text-anchor="end" font-size="18" font-weight="400" fill="#b6cde7">−0.1</text>
+<path d="M132 117.00H921" stroke="#698aad" opacity=".58"/>
+<text x="116.00" y="123.00" text-anchor="end" font-size="18" font-weight="400" fill="#b6cde7">0</text>
+<path d="M132 85.00H921" stroke="#698aad" opacity=".58"/>
+<text x="116.00" y="91.00" text-anchor="end" font-size="18" font-weight="400" fill="#b6cde7">0.1</text>
+<path d="M132 229.00H921" stroke="#ffd184" stroke-width="2" stroke-dasharray="6 6"/>
+<polyline points="158.00,117.00 277.67,213.22 397.33,230.84 517.00,240.59 636.67,231.30 756.33,230.28 876.00,228.90" stroke="#58dcfa" stroke-width="3" fill="none"/>
+<text x="158.00" y="287.00" text-anchor="middle" font-size="18" font-weight="400" fill="#b6cde7">1</text>
+<circle cx="158.00" cy="117.00" r="7" stroke="#09192e" stroke-width="2" fill="#58dcfa"/>
+<text x="277.67" y="287.00" text-anchor="middle" font-size="18" font-weight="400" fill="#b6cde7">2</text>
+<circle cx="277.67" cy="213.22" r="7" stroke="#09192e" stroke-width="2" fill="#58dcfa"/>
+<text x="397.33" y="287.00" text-anchor="middle" font-size="18" font-weight="400" fill="#b6cde7">3</text>
+<circle cx="397.33" cy="230.84" r="7" stroke="#09192e" stroke-width="2" fill="#58dcfa"/>
+<text x="517.00" y="287.00" text-anchor="middle" font-size="18" font-weight="400" fill="#b6cde7">4</text>
+<circle cx="517.00" cy="240.59" r="7" stroke="#09192e" stroke-width="2" fill="#58dcfa"/>
+<text x="636.67" y="287.00" text-anchor="middle" font-size="18" font-weight="400" fill="#b6cde7">5</text>
+<circle cx="636.67" cy="231.30" r="7" stroke="#09192e" stroke-width="2" fill="#58dcfa"/>
+<text x="756.33" y="287.00" text-anchor="middle" font-size="18" font-weight="400" fill="#b6cde7">6</text>
+<circle cx="756.33" cy="230.28" r="7" stroke="#09192e" stroke-width="2" fill="#58dcfa"/>
+<text x="876.00" y="287.00" text-anchor="middle" font-size="18" font-weight="400" fill="#b6cde7">7</text>
+<circle cx="876.00" cy="228.90" r="7" stroke="#09192e" stroke-width="2" fill="#ffd184"/>
+</svg>
