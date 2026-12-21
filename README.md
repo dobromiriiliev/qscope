@@ -127,7 +127,7 @@ The [standalone entry point](main.py) uses Qiskit, NumPy, SciPy and Matplotlib. 
 
 We tested one drifting nearest-neighbor coupling in a simulated four-qubit Ising chain. Multiple faults, larger systems and physical hardware remain untested. The [research notes](docs/RESEARCH_NOTES.md) explain the connection to the Hafezi Group’s work on Meta Hamiltonian Learning.
 
-I implemented the simulation, Bayesian updates and experiment selection, then integrated the system. Christian developed the physics model. Alex built the benchmarks and plots. Qollab and IonQ supported our work.
+I implemented the simulation, Bayesian updates and experiment selection, then integrated the system. Christian developed the physics model. Alex built the benchmarks and plots. Qollab & IonQ supported our work.
 
 [Team](TEAM.md) · [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE) · [Dobromir Iliev](https://github.com/dobromiriiliev)
 
