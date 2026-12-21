@@ -1,18 +1,22 @@
 # Q-Scope
 
-One of three couplings in a simulated four-qubit chain has changed. **Which one, and by how much?** Q-Scope uses Qiskit to predict the outcome of each possible experiment, then picks the measurement that should tell us the most.
+Q-Scope identifies which link changed in a simulated four-qubit chain and estimates by how much. I built the Qiskit simulation and the Bayesian policy that picks each new measurement. Our team won the **Georgia Tech Quantum Hackathon**.
 
-[**Replay the run**](https://dobromiriiliev.github.io/#project-qscope) · [Run locally](#quick-start) · [Algorithm](docs/ALGORITHM.md) · [Benchmark data](#off-grid-validation)
+[**Replay the diagnosis**](https://dobromiriiliev.github.io/#project-qscope) · [Run locally](#quick-start) · [Benchmark results](#off-grid-validation) · [Team roles](TEAM.md)
 
 [![Four qubits with a weakened link between qubits 2 and 3. After seven rounds, the drift estimate reaches −0.3497 against a hidden value of −0.35.](docs/visuals/diagnosis.svg)](assets/results/qscope_results.json)
 
-In this [saved run](assets/results/qscope_results.json), the first two measurements narrowed the fault to qubits 2 and 3. Five more refined the drift estimate to **−0.3497**. The hidden coupling had dropped from 1.00 to 0.65.
+In the [recorded simulation](assets/results/qscope_results.json), Q-Scope located the change between qubits 2 and 3 in two rounds. By round seven, it estimated a drift of **−0.3497** against the hidden value of **−0.35**.
 
 ## How the next measurement is chosen
 
-1. **Predict** the outcomes of 98 experiments for each of 60 possible faults. Each experiment specifies an initial state, an evolution time and an observable.
-2. **Locate** the fault. Take 128 shots, update the probabilities with Bayes’ rule and repeat until one link has at least 90% probability.
-3. **Calibrate** that link. The next measurement targets the size of the drift. Stop at 98% location probability and a 90% credible interval at most 0.05 wide, or after 15 rounds.
+| Step | What the code does |
+| --- | --- |
+| [Predict outcomes](src/qscope/predictor.py) | Simulate 98 experiments for each of 60 possible faults. An experiment specifies an initial state, an evolution time and an observable. |
+| [Locate the fault](src/qscope/inference.py) | Use [128 simulated shots](src/qscope/backend.py) to update the fault probabilities with Bayes’ rule. Repeat until one link reaches 90% probability. |
+| [Estimate the drift](src/qscope/policies.py) | Choose measurements that narrow the range of plausible changes on that link. |
+
+The [diagnosis engine](src/qscope/diagnosis.py) stops at 98% location probability and a 90% credible interval at most 0.05 wide, or after 15 rounds. The [algorithm notes](docs/ALGORITHM.md) explain how the policy ranks experiments.
 
 <details>
 <summary>Model and inference equations</summary>
@@ -123,7 +127,7 @@ The [standalone entry point](main.py) uses Qiskit, NumPy, SciPy and Matplotlib. 
 
 We tested one drifting nearest-neighbor coupling in a simulated four-qubit Ising chain. Multiple faults, larger systems and physical hardware remain untested. The [research notes](docs/RESEARCH_NOTES.md) explain the connection to the Hafezi Group’s work on Meta Hamiltonian Learning.
 
-I built the Qiskit simulation, Bayesian updates and experiment selection. Christian developed the physics model. Alex built the benchmarks and plots. Qollab & IonQ supported our work.
+I implemented the simulation, Bayesian updates and experiment selection, then integrated the system. Christian developed the physics model. Alex built the benchmarks and plots. Qollab and IonQ supported our work.
 
 [Team](TEAM.md) · [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE) · [Dobromir Iliev](https://github.com/dobromiriiliev)
 
